@@ -1,0 +1,36 @@
+
+udf:
+#  服务端口
+  port: 11322
+#  jar包存放主目录
+  localpath:
+#    主目录
+    main: /u/users/svccndlopsns/chengken/udf
+#    子目录（会在主目录下创建子目录，每个子目录代表相关的业务和主题域）
+    subf: common,ec,fin,fulfill,item,logis,ods,ops,order,public,pur,scm,stock,user
+  prod:
+#    远程访问用户
+    username: starrocks
+#    访问私钥
+    privatekey: /u/users/svccndlopsns/.ssh/id_rsa
+#    负载均衡地址
+    vip: starrocks-udf.com:11321
+#    需要分发的节点（也可以是负载均衡地址）
+    host:
+      - 10.10.8.29
+      - 10.10.8.89
+      - 10.10.8.75
+#    分片节点上的目录
+    remotepath: /u/udf/jar
+
+schema:
+#  飞书代理
+  larkproxy: http://proxy-feishu.com
+#  飞书机器人
+  larkrobot: 2717b942-0a19-4248-a495-sssxxx
+
+log:
+  line: true
+  level: 0
+  path: '/u/users/svccndlopsns/chengken/log'
+  console: true
